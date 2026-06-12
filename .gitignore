@@ -1,6 +1,7 @@
 *
 !.gitignore
 !license
-!AssemblyInfo.cs
+!Properties/
+!Properties/AssemblyInfo.cs
 !ent.csproj
 !Program.cs
