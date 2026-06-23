@@ -18,19 +18,22 @@ using System.Runtime.InteropServices;
 
 namespace Entropy;
 
-internal sealed class AssemblyInfo {
-  private readonly Assembly _assembly;
+internal sealed class AssemblyInfo
+{
+    private readonly Assembly _assembly;
 
-  internal AssemblyInfo() {
-    _assembly = typeof(Program).Assembly;
-  }
+    internal AssemblyInfo()
+    {
+        _assembly = typeof(Program).Assembly;
+    }
 
-  private T? GetAttribute<T>() where T : Attribute {
-    return _assembly.GetCustomAttribute<T>();
-  }
+    private T? GetAttribute<T>() where T : Attribute
+    {
+        return _assembly.GetCustomAttribute<T>();
+    }
 
-  internal string Title => GetAttribute<AssemblyTitleAttribute>()?.Title ?? "n/a";
-  internal string Description => GetAttribute<AssemblyDescriptionAttribute>()?.Description ?? "n/a";
-  internal string Copyright => GetAttribute<AssemblyCopyrightAttribute>()?.Copyright ?? "n/a";
-  internal string Version => _assembly.GetName().Version?.ToString(2) ?? "n/a";
+    internal string Title => GetAttribute<AssemblyTitleAttribute>()?.Title ?? "n/a";
+    internal string Description => GetAttribute<AssemblyDescriptionAttribute>()?.Description ?? "n/a";
+    internal string Copyright => GetAttribute<AssemblyCopyrightAttribute>()?.Copyright ?? "n/a";
+    internal string Version => _assembly.GetName().Version?.ToString(2) ?? "n/a";
 }
